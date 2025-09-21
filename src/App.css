@@ -1,0 +1,111 @@
+/* Light, clean theme + centered layout */
+
+:root{
+  --bg: #f7fafc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #55627a;
+  --ring: #2563eb20;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color: var(--text);
+  background: linear-gradient(180deg, #f8fafc, #eef2f7);
+}
+
+/* App shell */
+.shell{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Centered, floating nav */
+.site-header{
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 0;
+}
+
+.nav{
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  box-shadow: 0 10px 30px var(--ring);
+}
+
+.nav-link{
+  padding: 10px 16px;
+  border-radius: 9999px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  transition: background .2s, color .2s, transform .1s ease-in-out;
+}
+.nav-link:hover{ background: #f1f5f9; color: var(--text); }
+.nav-link.active{
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 8px 20px #2563eb40;
+}
+
+/* Main area */
+.site-main{
+  flex: 1;
+  display: grid;            /* this + .hero gives perfect center */
+}
+
+/* Center the welcome message both ways */
+.hero{
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.welcome{
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Optional: cards/buttons on Plans page look nicer with these */
+.card{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px var(--ring);
+}
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .15s ease, background .2s ease;
+}
+.btn:hover{ background: #f8fafc; box-shadow: 0 6px 18px var(--ring); }
+.btn:active{ transform: translateY(1px); }
+.btn.primary{ background: var(--accent); color: #fff; border-color: transparent; }
+.btn.primary:hover{ box-shadow: 0 10px 24px #2563eb4a; }
